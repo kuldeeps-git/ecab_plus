@@ -1,0 +1,54 @@
+<% for(var i=0; i < users.length; i++) { %>
+    <tr data-user-id="<%= users[i]._id %>" >
+        <td>
+            <span class="custom-checkbox">
+                <input type="checkbox" id="checkbox1" name="options[]" value="1">
+                <label for="checkbox1">
+                    <!-- <%= i + 1 %> -->
+                </label>
+            </span>
+        </td>
+        <td>
+            <%= users[i].userName %>
+        </td>
+        <td>
+            <%= users[i].userEmail %>
+        </td>
+      
+        <td>
+            <%= users[i].userPhone %>
+        </td>
+        <td>
+            <div class="image-container">
+
+                <% if(users[i].userProfile){ %>
+                    <img src="/img/<%= users[i].userProfile %>" class="userProfile" alt="profile picture">
+
+                    <% } %>
+            </div>
+
+
+        </td>
+        <td>
+
+
+
+            <!-- <a href="/update-user?id=<%= users[i]._id%>" class="btn border-shadow update">
+                <span class="text-gradient"><i class="fas fa-pencil-alt"></i></span>
+            </a>
+            <a class="btn border-shadow delete" data-id=<%=users[i]._id%> >
+                <span class="text-gradient"><i class="fas fa-times"></i></span>
+            </a> -->
+
+            <a href="#updateUserModal" class="edit" data-toggle="modal" data-user-id="<%=users[i]._id%>"><i
+                    class="material-icons" data-toggle="tooltip" title="Edit">&#xE254;</i></a>
+
+            <a href="#deleteUserModal" class="delete" data-toggle="modal" data-user-id="<%=users[i]._id%>"><i
+                    class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></a>
+
+
+
+        </td>
+    </tr>
+
+    <% } %>

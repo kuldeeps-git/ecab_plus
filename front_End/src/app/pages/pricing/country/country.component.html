@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<div class="page-header">
+  <h3 class="page-title">Country List</h3>
+
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="javascript:;">Pricing</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Country</li>
+    </ol>
+  </nav>
+</div>
+<ng-container *ngIf="countryOptions.length > 0; else noCuntries">
+  <div class="row">
+    <div class="col-12 grid-margin">
+      <div class="card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center border-right"></div>
+
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center border-right">
+              <div class="wrapper text-center">
+                <h4 class="card-title text-primary">Add Country</h4>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary btn-lg btn-block"
+                  [swal]="addCountry"
+                >
+                  <i class="icon-plus larger-icon"></i>
+                </button>
+                <swal
+                  #addCountry
+                  [swalOptions]="swalOptions"
+                  cancelButtonClass="btn btn-danger"
+                ></swal>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #noCuntries>
+  <div class="row">
+    <div class="col-12 grid-margin">
+      <div class="card">
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center border-right"></div>
+
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center border-right">
+              <div class="wrapper text-center">
+                <h4 class="card-title text-danger">Add Country Is Currently Down</h4>
+              </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 d-flex justify-content-center"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- 
+<div class="row grid-margin">
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Lazy load</h4>
+        <owl-carousel-o [options]="carouselOption4">
+          <ng-container *ngFor="let country of countryArr">
+            <ng-template carouselSlide>
+              <div class="carousel-image-container">
+
+                <img [src]="country.countryFlag" [alt]="country.contryName"  type="image/svg+xml" class="carousel-image" alt="image" />
+              </div>
+            </ng-template>
+          </ng-container>
+        </owl-carousel-o>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="search-container">
+        <div>
+          <form (ngSubmit)="searchCountry()" [formGroup]="searchForm" style="display: flex">
+            <!-- <input type="text" placeholder="Search..." formControlName="search" name="search"
+              (selectItem)="searchCountry($event)" style="margin-right: 10px;" [ngbTypeahead]="typeaheadData"
+              autocomplete="off" focusFirst="true" [inputFormatter]="inputFormatter" [resultFormatter]="resultFormatter"
+              showHint="true"> -->
+            <app-searchInput 
+              [searchData]="countryNames"
+              (selectItem)="searchCountry($event)"
+              style="margin-right: 10px;"
+            ></app-searchInput>
+            <button
+              type=" button"
+              class="btn btn-gradient-primary btn-rounded btn-icon"
+              type="submit"
+            >
+              <i class="fa fa-search"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-12">
+            <div class="row portfolio-grid">
+              <div
+                class="col-xl-3 col-lg-3 col-md-3 col-sm-6 col-12"
+                *ngFor="let country of countryArr"
+              >
+                <!-- <figure class="effect-text-in">
+                  <div class="carousel-image-container">
+                    <img class="card-img-top rounded-top" [src]="country.countryFlag" [alt]="country.countryName"
+                      class="carousel-image">
+                  </div>
+                  <figcaption>
+                    <h4 class="animate__jello">{{ country.countryName }}</h4>
+                   
+
+                      <p><strong>Country Code:</strong> {{ country.countryCode }}</p>
+                      <p><strong>Country Code:</strong> {{ country.countryCode }}</p>
+                    
+
+                    <p><strong>Country Currency:</strong> {{ country.countryCurrency }}</p>
+                    <p><strong>Country Calling Code:</strong> {{ country.countryCallingCode }}</p>
+                    <p><strong>Country Time Zones:</strong> {{ country.countryTimeZones }}</p>
+                  </figcaption>
+
+                </figure> -->
+
+                <figure class="effect-julia">
+                  <div class="carousel-image-container">
+                    <img
+                      class="card-img-top rounded-top"
+                      [src]="country.countryFlag"
+                      [alt]="country.countryName"
+                      class="carousel-image"
+                    />
+                  </div>
+                  <figcaption>
+                    <h4>{{ country.countryName }}</h4>
+                    <div>
+                      <p>
+                        <strong>Country Code:</strong>
+                        {{ country.countryCode }}
+                      </p>
+                      <p>
+                        <strong>Country Currency:</strong>
+                        {{ country.countryCurrency }}
+                      </p>
+                      <p>
+                        <strong>Country Calling Code:</strong>
+                        {{ country.countryCallingCode }}
+                      </p>
+                      <p>
+                        <strong>Country Time Zones:</strong>
+                        {{ country.countryTimeZones }}
+                      </p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- <div class="row">
+                                <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-12" *ngFor="let country of countryArr">
+                                  <div class="card bg-white rounded shadow-lg transition-all ease-in-out duration-500 hover-scale-105">
+                                   
+                                      <img class="card-img-top rounded-top" [src]="country.countryFlag" [alt]="country.countryName + ' Flag'">
+                                
+                                    <div class="card-body">
+                                      <h4 class="card-title mb-2 font-weight-bold text-darkBlue transition-all ease-in-out duration-500 hover-text-darkGray">
+                                        <a [routerLink]="['/country', country.countryCode]">{{ country.countryName }}</a>
+                                      </h4>
+                                      <p class="card-text mb-1 font-semibold text-darkBlue transition-colors ease-in-out duration-500">
+                                        Population: <span class="font-normal text-lightGray">{{ country.countryCode }}</span>
+                                      </p>
+                                      <p class="card-text mb-1 font-semibold text-darkBlue transition-colors ease-in-out duration-500">
+                                        Region: <span class="font-normal text-lightGray">{{ country.countryCurrency }}</span>
+                                      </p>
+                                      <p class="card-text mb-1 font-semibold text-darkBlue transition-colors ease-in-out duration-500">
+                                        Capital: <span class="font-normal text-lightGray">{{ country.countryTimeZones }}</span>
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

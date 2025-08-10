@@ -1,0 +1,13 @@
+<input
+  type="text"
+  placeholder="Search..."
+  [formControl]="searchControl"
+  (selectItem)="onItemSelected($event)"
+  [ngbTypeahead]="searchItem"
+  [inputFormatter]="inputFormatter"
+  [resultFormatter]="resultFormatter"
+  [showHint]="showHint"
+  autocomplete="off"
+  focusFirst="true"
+  class="form-control"
+/>

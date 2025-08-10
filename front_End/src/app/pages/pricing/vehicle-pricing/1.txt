@@ -1,0 +1,269 @@
+<ng-template
+  #addPricingModel
+  let-modal
+  class="modal fade"
+  id="exampleModal-2"
+  aria-labelledby="exampleModalLabel-2"
+>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="exampleModalLabel-2">
+        {{ isEdit ? 'Edit Pricing Details' : 'Add Pricing Details' }}
+      </h5>
+      <button type="button" class="close" (click)="closeModal()" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- fORMS STARTS		===================================== -->
+      <form class="forms-sample" [formGroup]="addPricingForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <!--                     First Row                  -->
+          <div class="col-md-6">
+            <!--                              Min Fare                           -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="minFare">Minimum Fare Value</label>
+                <input
+                  class="form-control"
+                  type="tel"
+                  name="minFare"
+                  id="minFare"
+                  formControlName="minFare"
+                  maxlength="6"
+                  placeholder="Enter Minimum Fare Price"
+                  aria-label="Text input with dropdown button"
+                  appPriceInput
+                />
+              </div>
+
+              <!--            VALIDATION          -->
+              <div *ngIf="minFareControl.invalid && minFareControl.touched">
+                <div *ngIf="minFareControl.hasError('required')" class="alert alert-danger">
+                  Please Enter MInimum Fare Price
+                </div>
+              </div>
+            </div>
+
+            <!--                             Base Price                           -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="basePrice">Base Price Value</label>
+                <input
+                  class="form-control"
+                  type="tel"
+                  name="basePrice"
+                  id="basePrice"
+                  formControlName="basePrice"
+                  maxlength="6"
+                  placeholder="Enter Base Price Value"
+                  aria-label="Text input with dropdown button"
+                  appPriceInput
+                />
+              </div>
+
+              <!-- VALIDATION -->
+              <div *ngIf="basePriceControl.invalid && basePriceControl.touched">
+                <div *ngIf="basePriceControl.hasError('required')" class="alert alert-danger">
+                  Please Enter Base Price Value
+                </div>
+              </div>
+            </div>
+
+            <!--                             Base Price Distance                           -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="basePriceDistance">Base Price Distance</label>
+                <input
+                  class="form-control"
+                  type="tel"
+                  name="basePriceDistance"
+                  id="basePriceDistance"
+                  formControlName="basePriceDistance"
+                  maxlength="6"
+                  placeholder="Enter Base Price Distance"
+                  aria-label="Text input with dropdown button"
+                  appPriceInput
+                />
+              </div>
+
+              <!-- VALIDATION -->
+              <div *ngIf="basePriceDistanceControl.invalid && basePriceDistanceControl.touched">
+                <div
+                  *ngIf="basePriceDistanceControl.hasError('required')"
+                  class="alert alert-danger"
+                >
+                  Please Enter Base Price Distance
+                </div>
+              </div>
+            </div>
+            <!--                             Unit Price Distance                           -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="unitDistancePrice">Unit Distance Price</label>
+                <input
+                  class="form-control"
+                  type="tel"
+                  name="unitDistancePrice"
+                  id="unitDistancePrice"
+                  formControlName="unitDistancePrice"
+                  maxlength="6"
+                  placeholder="Enter Unit Distance Price"
+                  aria-label="Text input with dropdown button"
+                  appPriceInput
+                />
+              </div>
+
+              <!-- VALIDATION -->
+              <div *ngIf="unitDistancePriceControl.invalid && unitDistancePriceControl.touched">
+                <div
+                  *ngIf="unitDistancePriceControl.hasError('required')"
+                  class="alert alert-danger"
+                >
+                  Please Enter Unit Distance Price
+                </div>
+              </div>
+            </div>
+
+            <!--                             Unit Time Price                           -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="unitTimePrice">Unit Time Price</label>
+                <input
+                  class="form-control"
+                  type="tel"
+                  name="unitTimePrice"
+                  id="unitTimePrice"
+                  formControlName="unitTimePrice"
+                  maxlength="6"
+                  placeholder="Enter Unit Time Price"
+                  aria-label="Text input with dropdown button"
+                  appPriceInput
+                />
+              </div>
+
+              <!-- VALIDATION -->
+              <div *ngIf="unitTimePriceControl.invalid && unitTimePriceControl.touched">
+                <div *ngIf="unitTimePriceControl.hasError('required')" class="alert alert-danger">
+                  Please Enter Unit Time Price
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!--                     second Row                  -->
+          <div class="col-md-6">
+            <!--                     country select                  -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="pricingCountry">Country</label>
+                <select
+                  class="form-control"
+                  formControlName="pricingCountry"
+                  (change)="onCountryChange()"
+                >
+                  <option disabled selected value="">Please Select</option>
+                  <option *ngFor="let country of countryArr" [value]="country._id">
+                    {{ country.countryName | uppercase }}
+                  </option>
+                </select>
+              </div>
+
+              <div *ngIf="pricingCountryControl.invalid && pricingCountryControl.touched">
+                <div *ngIf="pricingCountryControl.hasError('required')" class="alert alert-danger">
+                  Please Select Country First
+                </div>
+              </div>
+            </div>
+
+            <!--                     City select                  -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="pricingCity">City</label>
+                <select class="form-control" formControlName="pricingCity">
+                  <option disabled selected value="">Please Select</option>
+                  <option *ngFor="let city of cityArr" [value]="city._id">
+                    {{ city.cityName | uppercase }}
+                  </option>
+                </select>
+              </div>
+
+              <div
+                *ngIf="
+                  pricingCityControl.invalid &&
+                  pricingCityControl.touched &&
+                  !pricingCountryControl.hasError('required')
+                "
+              >
+                <div *ngIf="pricingCityControl.hasError('required')" class="alert alert-danger">
+                  Please Select City
+                </div>
+              </div>
+            </div>
+
+            <!--                     Vehicle select                  -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="pricingVehicle">City</label>
+                <select class="form-control" formControlName="pricingVehicle">
+                  <option disabled selected value="">Please Select</option>
+                  <option *ngFor="let city of cityArr" [value]="city._id">
+                    {{ city.cityName | uppercase }}
+                  </option>
+                </select>
+              </div>
+
+              <div
+                *ngIf="
+                  pricingVehicleControl.invalid &&
+                  pricingVehicleControl.touched &&
+                  !pricingCityControl.hasError('required') &&
+                  !pricingCountryControl.hasError('required')
+                "
+              >
+                <div *ngIf="pricingVehicleControl.hasError('required')" class="alert alert-danger">
+                  Please Select Vehicle Type
+                </div>
+              </div>
+            </div>
+
+            <!--                    Driver Profit                    -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="driverProfit">Driver Profit</label>
+                <nouislider
+                  class="form-control ul-slider slider-primary"
+                  [config]="driverProfitSliderCgnfig"
+                  [(ngModel)]="driverProfit"
+                  [ngModelOptions]="{ standalone: true }"
+                ></nouislider>
+              </div>
+            </div>
+
+            <!--                      Max Space        -->
+            <div class="col-md-12">
+              <div class="form-group">
+                <label for="maxSpace">Maximum Space</label>
+                <nouislider
+                  class="form-control ul-slider slider-primary mb-5"
+                  [config]="maxSpaceSliderConfig"
+                  [(ngModel)]="maxSpace"
+                  [ngModelOptions]="{ standalone: true }"
+                ></nouislider>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--                       sUBMIT AND CANCEL BUTTON                    -->
+
+        <button type="submit" class="btn btn-outline-primary mr-2">
+          {{ isEdit ? 'EDIT' : 'ADD' }}
+        </button>
+        <button type="button" class="btn btn-outline-light" (click)="closeModal()">Cancel</button>
+      </form>
+
+      <!-- fORMS eNDS		===================================== -->
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,177 @@
+<div class="page-header">
+    <h3 class="page-title">
+        Vehicle Type
+    </h3>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;">Pricing</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Vehicle-Type</li>
+        </ol>
+    </nav>
+</div>
+
+
+
+
+
+<!-- <ng-container *ngIf="countryOptions.length > 0 else noCuntries"> -->
+
+<div class="row">
+    <div class="col-12 grid-margin">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+
+                    <div class="col-md-4 col-sm-6 d-flex justify-content-center border-right">
+
+                    </div>
+
+
+                    <div class="col-md-4 col-sm-6 d-flex justify-content-center border-right">
+                        <div class="wrapper text-center">
+                            <h4 class="card-title text-primary">Add Vehicle</h4>
+                            <button type="button" (click)="openAddVehicleModel()"
+                                class="btn btn-outline-primary btn-lg btn-block">
+                                <i class="icon-plus larger-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-4 col-sm-6 d-flex justify-content-center">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="container text-center pt-5">
+
+                    <div class="row pricing-table">
+
+
+                        <div class="row">
+
+                            <div class="col-md-6 col-xl-4 grid-margin stretch-card pricing-card"
+                                *ngFor="let vehicle of vehicleArr; let i = index">
+                                <div class="card border-{{ i % 3 === 1 ? 'primary' : 'success' }} border ">
+
+                                    <div class="btn-group" role="group" aria-label="Basic example">
+                                        <button (click)="openEditVehicleModel(vehicle)" type="button"
+                                            class="btn btn-outline-secondary">
+                                            <i class=" mdi mdi-tooltip-edit"></i>
+                                        </button>
+                                    </div>
+                                    <div class="image-container">
+                                        <img #vehicleImage src="{{ serverUrl }}/img/vehicles/{{ vehicle.vehicleImage }}"
+                                            alt="{{ vehicle.vehicleType | uppercase }}">
+
+                                    </div>
+
+                                    <div class="wrapper">
+
+                                        <a #editButton href="javascript:void(0)"
+                                            class="btn btn-outline-{{ i % 3 === 1 ? 'primary' : 'success' }} btn-block">{{
+                                            vehicle.vehicleType | uppercase }}</a>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- </ng-container> -->
+    <!-- 
+<ng-template #noCuntries>
+    <div class="row">
+        <div class="col-12 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-md-4 col-sm-6 d-flex justify-content-center border-right">
+
+                        </div>
+
+
+                        <div class="col-md-4 col-sm-6 d-flex justify-content-center border-right">
+                            <div class="wrapper text-center">
+                                <h4 class="card-title text-danger">Add Country Is Currently Down</h4>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-4 col-sm-6 d-flex justify-content-center">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template> -->
+
+
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="row portfolio-grid">
+
+
+
+                                <!-- ng for loop -->
+
+
+
+
+                                <!-- <div class="col-xl-3 col-lg-3 col-md-3 col-sm-6 col-12" *ngFor="let vehicle of vehicles">
+                                <figure class="effect-text-in">
+                                    <img [src]="'assets/images/country_flags/' + vehicle.image" alt="image"
+                                        class="vehicle-image">
+                                    <figcaption>
+                                        <h4>{{ vehicle.name }}</h4>
+                                        <p><strong>Fuel:</strong> {{ vehicle.fuel }} <br> <strong>Purchase:</strong> {{
+                                            vehicle.purchaseDate }} <br> <strong>Seating Capacity:</strong> {{
+                                            vehicle.seatingCapacity }} <br> <strong>Type:</strong> {{ vehicle.type
+                                            }} <br> <strong>Driver Name:</strong> {{ vehicle.driverName }}</p>
+
+
+
+                                    </figcaption>
+                                </figure>
+                            </div> -->
+
+
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

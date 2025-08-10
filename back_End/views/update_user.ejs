@@ -1,0 +1,44 @@
+<!-- Edit Modal HTML -->
+<div id="updateUserModal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="PUT" id="update-user" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h4 class="modal-title">UPDATE USER</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input type="hidden" name="id" id="editUserId">
+                        <label for="userName">Name</label>
+                        <input type="text" class="form-control" name="userName" id="editUserName" value="" required>
+                        <div id="errorupdateUserName" class="error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email</label>
+                        <input type="email" class="form-control" name="userEmail" id="editUserEmail" required>
+                        <div id="errorupdateUserEmail" class="error"></div>
+
+                    </div>
+                    <div class="form-group">
+                        <label for="userPhone">Phone</label>
+                        <input class="form-control" name="userPhone" id="editUserPhone" required type="number" pattern="[0-9]*"
+                            maxlength="10" onkeydown="return event.key !== 'e' && event.key !== 'E'"
+                            oninput="if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+                        <div id="errorupdateUserPhone" class="error"></div>
+
+                    </div>
+                    <div class="form-group">
+                        <label for="userProfile" class="form-label">Profile</label>
+                        <input class="form-control form-control-lg" id="userProfile" name="userProfile" type="file">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
+                    <input type="submit" class="btn btn-info" value="Save" id="updateUserButton">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

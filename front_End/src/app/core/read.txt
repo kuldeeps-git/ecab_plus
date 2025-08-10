@@ -1,0 +1,3 @@
+ervices shared across the application must become part of the CoreModule
+
+core module must be imported only in the root module.

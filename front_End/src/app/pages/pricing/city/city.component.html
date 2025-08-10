@@ -1,0 +1,169 @@
+<div class="page-header">
+    <h3 class="page-title">
+        City
+    </h3>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;">Pricing</a></li>
+            <li class="breadcrumb-item active" aria-current="page">City</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="row">
+
+
+    <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Add City</h4>
+                <p class="card-description">Select Country For Showing Related Zones Inside Country</p>
+                <div class="form-group">
+                    <form [formGroup]="searchForm">
+                        <div class="input-group">
+                            <div ngbDropdown class="input-group-prepend">
+                                <button [disabled]="isEdit" [ngClass]="{'disabled-input': isEdit}"
+                                    [class.invalid]="searchForm.get('country')?.invalid && searchForm.get('country')?.touched"
+                                    ngbDropdownToggle class="btn btn-sm btn-outline-primary" type="button"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> {{
+                                    selectedCountry ?
+                                    selectedCountry.countryName : 'Select Country' }}</button>
+                                <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton5">
+                                    <h6 class="dropdown-header">Countries</h6>
+                                    <a class="dropdown-item" *ngFor="let country of countryArr"
+                                        (click)="onCountrySelect(country)" style="color: #b66dff;">
+                                        {{ country.countryName }}
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item">Separated link</a>
+                                </div>
+                            </div>
+
+                            <input (focus)="checkCountrySelected()" type="text"
+                                class="form-control autocomplete text-light" placeholder="Search....."
+                                aria-label="search" formControlName="searchLoc" name="search" #searchInEl id="searchID"
+                                [ngClass]="{'disabled-input': isEdit}">
+                            <button (click)="isEdit?editCity():addCity()" type="button"
+                                class="btn btn-sm btn-gradient-primary btn-icon-text">
+                                <i class="mdi mdi-file-check btn-icon-prepend"></i>
+                                {{isEdit ? "Edit City" : "Add CIty"}}
+                            </button>
+
+                            <button *ngIf="isEdit" (click)="editToAddTransfer()" type="button"
+                                class="btn btn-sm btn-gradient-danger btn-icon-text">
+                                <i class=" mdi mdi-exit-to-app  btn-icon-prepend"></i>
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+
+                    <br>
+
+                    <span *ngIf=" isSearchLocFocused&& !isCountrySelected" class="text-danger help-block">
+                        <p class="alert alert-danger">Please Select
+                            Country First</p>
+                    </span>
+
+                    <!-- <span
+                        *ngIf="(!searchForm.get('country').valid && searchForm.get('country').touched)"
+                        class="text-danger help-block">
+                        <p class="alert alert-danger" *ngIf="searchForm.get('country').errors['required']">Please Select
+                            Country </p>
+                    </span> -->
+                    <span
+                        *ngIf="!searchForm.get('searchLoc').valid && searchForm.get('searchLoc').touched &&isCountrySelected"
+                        class="text-danger help-block">
+                        <p class="alert alert-danger"
+                            *ngIf="searchForm.get('searchLoc')?.hasError('required') && searchForm.get('searchLoc')?.touched">
+                            Please Select City From Autosuggetion</p>
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- <div class="col-md-6 grid-margin stretch-card">
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h4 class="card-title">Add City</h4>
+            <p class="card-description">Select Country For Showing Related Zones Inside Country</p>
+
+            <div ngbDropdown>
+                <button class="btn btn-gradient-success" type="button" id="dropdownMenuOutlineButton5"
+                    ngbDropdownToggle>
+                    {{ selectedCountry ? selectedCountry.countryName : 'Select Country' }}
+                </button>
+                <div ngbDropdownMenu aria-labelledby="dropdownMenuOutlineButton5">
+                    <h6 class="dropdown-header">Countries</h6>
+                    <a class="dropdown-item" *ngFor="let country of countryArr" (click)="onCountrySelect(country)"
+                        style="color:#9df9ef;">
+                        {{ country.countryName }}
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item">Separated link</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <h4 class="card-title">Search City</h4>
+
+            <div class="form-group">
+                <form (ngSubmit)="searchLoc()" [formGroup]="searchForm">
+                    <div class="input-group">
+                        <input type="text" class="form-control autocomplete " placeholder="Search....."
+                            aria-label="search" formControlName="searchLoc" name="search" #searchInEl id="searchID">
+                        <div class="input-group-append">
+                            <button class="btn btn-sm btn-gradient-primary" type="submit">Search</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div> -->
+
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+
+                <p class="card-title">Google Map</p>
+                <div #mapContainer id="mapContainer"></div> <!-- //google map -->
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table id="city-listing" datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" class="table">
+                        <thead>
+                            <tr class="bg-primary text-white">
+
+                                <th>Country</th>
+                                <th>City</th>
+                                <th>Actions</th>
+
+
+                            </tr>
+                        </thead>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

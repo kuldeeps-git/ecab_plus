@@ -1,0 +1,25 @@
+
+
+</body>
+<script>
+  	const text = document.querySelector(".sec-text");
+	const textLoad = () => {
+		setTimeout(() => {
+			text.textContent = "DATA";
+		},0);
+		setTimeout(() => {
+			text.textContent = "CREATE";
+		}, 4000);
+		setTimeout(() => {
+			text.textContent = "EDIT";
+		}, 8000);
+		setTimeout(() => {
+			text.textContent = "DELETE";
+		}, 12000); //1s = 1000 milliseconds
+	}
+	textLoad();
+	setInterval(textLoad, 16000);
+</script>
+</html>
+
+

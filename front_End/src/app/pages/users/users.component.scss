@@ -1,0 +1,49 @@
+@import "../../../styles.scss";
+
+/* Custom styles for the DataTable */
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.highlighted-row {
+  background-color: yellow; /* Replace with your desired highlight style */
+}
+
+
+/* Styles for the table header */
+.custom-table thead th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+/* Styles for the table body */
+.custom-table tbody td {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+/* Alternate row background color */
+.custom-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Hover effect on rows */
+.custom-table tbody tr:hover {
+  background-color: #ebebeb;
+  cursor: pointer;
+}
+
+
+::ng-deep #users-listing_filter input[type="search"] {
+  color: #10f2e7 !important;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

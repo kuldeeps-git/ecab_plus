@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<div class="page-header">
+  <h3 class="page-title">Drivers Data</h3>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="javascript:;">Drivers</a></li>
+      <!-- <li class="breadcrumb-item active" aria-current="page">Drivers</li> -->
+    </ol>
+  </nav>
+</div>
+<div class="card">
+  <!-- (click)="toggleRightSidebar()" -->
+  <div class="card-body">
+    <div class="header">
+      <h4 class="card-title">Drivers table</h4>
+      <button
+        type="button"
+        (click)="openAddModal(addDriverModel)"
+        class="btn btn-gradient-primary btn-social-icon-text btn-addUser btn-outline-primary"
+      >
+        <i class="mdi mdi-account-plus"></i>
+        Add Driver
+      </button>
+    </div>
+    <br />
+    <div class="row">
+      <div class="col-12">
+        <div class="table-responsive">
+          <table
+            id="drivers-listing"
+            datatable
+            [dtOptions]="dtOptions"
+            [dtTrigger]="dtTrigger"
+            class="table"
+          >
+            <thead>
+              <tr class="bg-primary text-white">
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Country</th>
+                <th>City</th>
+                <th>Status</th>
+                <th>Assigned Service</th>
+                <th>Profile</th>
+                <th>Edit</th>
+                <th>Delete</th>
+                <th>Assign</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template
+  #addDriverModel
+  let-modal
+  class="modal fade"
+  id="exampleModal-2"
+  aria-labelledby="exampleModalLabel-2"
+>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="exampleModalLabel-2">
+        {{ isEdit ? "Edit Driver Details" : "Add Driver Details" }}
+      </h5>
+      <button
+        type="button"
+        class="close"
+        (click)="closeModal()"
+        aria-label="Close"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- fORMS STARTS		===================================== -->
+      <form
+        class="forms-sample"
+        [formGroup]="addDriverForm"
+        (ngSubmit)="onSubmit()"
+      >
+        <!-- 
+		driverName
+	 -->
+        <div class="form-group">
+          <label for="driverName">DriverName</label>
+          <input
+            #driverName
+            type="text"
+            class="form-control"
+            formControlName="driverName"
+            placeholder="Drivername"
+            name="driverName"
+            id="driverName"
+            maxlength="25"
+            required
+            placeholder="Enter Your Name"
+            pattern="[A-Za-z]+"
+            oninput="this.value = this.value.replace(/[^A-Za-z]/g, '').slice(0, 20);"
+          />
+        </div>
+
+        <!-- 
+			driverName validation
+	 -->
+
+        <div *ngIf="driverNameControl.invalid && driverNameControl.touched">
+          <div
+            *ngIf="driverNameControl.hasError('required')"
+            class="alert alert-danger"
+          >
+            Driver Name is required.
+          </div>
+          <div
+            *ngIf="driverNameControl.hasError('pattern')"
+            class="alert alert-danger"
+          >
+            Invalid drivername. Only letters are allowed.
+          </div>
+        </div>
+
+        <!-- 
+		email
+	 -->
+        <div class="form-group">
+          <label for="driverEmail">Email address</label>
+          <input
+            #driverEmailInput
+            type="email"
+            class="form-control"
+            formControlName="driverEmail"
+            name="driverEmail"
+            id="driverEmail"
+            placeholder="Enter Your Email"
+          />
+        </div>
+
+        <!-- 
+			Email validation
+	 -->
+        <div *ngIf="driverEmailControl.invalid && driverEmailControl.touched">
+          <div
+            *ngIf="driverEmailControl.hasError('required')"
+            class="alert alert-danger"
+          >
+            Email is Required
+          </div>
+          <div
+            *ngIf="driverEmailControl.hasError('email')"
+            class="alert alert-danger"
+          >
+            Invalid email format.
+          </div>
+          <div
+            *ngIf="driverEmailControl.errors?.driverEmail"
+            class="alert alert-danger"
+          >
+            {{ driverEmailControl.errors.driverEmail }}
+          </div>
+        </div>
+
+        <!-- 
+			country select
+		 -->
+
+        <div class="form-group">
+          <label for="driverCountry">Country</label>
+          <select
+            class="form-control"
+            formControlName="driverCountry"
+            (change)="onCountryChange()"
+          >
+            <option disabled selected value="">Please Select</option>
+            <option *ngFor="let country of countryArr" [value]="country._id">
+              {{ country.countryName | uppercase }}
+            </option>
+          </select>
+        </div>
+
+        <div
+          *ngIf="driverCountryControl.invalid && driverCountryControl.touched"
+        >
+          <div
+            *ngIf="driverCountryControl.hasError('required')"
+            class="alert alert-danger"
+          >
+            Please Select Country First
+          </div>
+        </div>
+        <!-- 
+			City select
+		 -->
+
+        <div class="form-group">
+          <label for="driverCity">City</label>
+          <select class="form-control" formControlName="driverCity">
+            <option disabled selected value="">Please Select</option>
+            <option *ngFor="let city of cityArr" [value]="city._id">
+              {{ city.cityName | uppercase }}
+            </option>
+          </select>
+        </div>
+
+        <div
+          *ngIf="
+            driverCityControl.invalid &&
+            driverCityControl.touched &&
+            !driverCountryControl.hasError('required')
+          "
+        >
+          <div
+            *ngIf="driverCityControl.hasError('required')"
+            class="alert alert-danger"
+          >
+            Please Select City
+          </div>
+        </div>
+
+        <!-- 
+			phone Select Calling code
+		 -->
+        <div class="form-group">
+          <label for="driverPhone">Phone</label>
+          <div class="input-group">
+            <select
+              class="input-group-prepend form-control col-md-2"
+              formControlName="driverCountryCallingCode"
+            >
+              <option
+                *ngFor="let country of countryArr"
+                [value]="country.countryCallingCode"
+              >
+                +{{ country.countryCallingCode }}
+              </option>
+            </select>
+
+            <!-- 
+				phone Number
+			 -->
+            <input
+              #driverPhoneInput
+              type="tel"
+              placeholder="Enter Your Phone Number"
+              name="driverPhone"
+              id="driverPhone"
+              class="form-control col-md-10"
+              formControlName="driverPhone"
+              pattern="[0-9]*"
+              maxlength="10"
+              aria-label="Text input with dropdown button"
+              onkeydown="return event.key !== 'e' && event.key !== 'E' && event.key !== '+' && event.key !== '-' && event.key !== '.'"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);"
+            />
+          </div>
+        </div>
+
+        <!-- 
+			phone number validation
+		 -->
+        <div *ngIf="driverPhoneControl.invalid && driverPhoneControl.touched">
+          <div
+            *ngIf="driverPhoneControl.hasError('required')"
+            class="alert alert-danger"
+          >
+            Phone number is required.
+          </div>
+          <div
+            *ngIf="driverPhoneControl.hasError('pattern')"
+            class="alert alert-danger"
+          >
+            Invalid phone number! Please,Enter ONly 10 DIgit NUmber
+          </div>
+          <div
+            *ngIf="driverPhoneControl.hasError('maxlength')"
+            class="alert alert-danger"
+          >
+            Phone number should not exceed 10 digits.
+          </div>
+        </div>
+
+        <!-- 
+			PROFILE
+		 -->
+        <div class="form-group">
+          <label>Profile</label>
+          <div class="input-group col-xs-12 custom-file-upload">
+            <input
+              style="display: none"
+              type="file"
+              formControlName="driverProfile"
+              (change)="onFileSelected($event)"
+              id="driverProfile"
+              name="driverProfile"
+              accept="image/png, image/jpg, image/jpeg"
+              #hiddenfileinput
+            />
+            <input
+              type="text"
+              name="name"
+              [value]="selectedFileName"
+              class="form-control file-upload-info"
+              disabled
+              placeholder="Upload Image"
+            />
+            <span class="input-group-append">
+              <button
+                type="button"
+                class="file-upload-browse btn btn-outline-primary"
+                (click)="hiddenfileinput.click()"
+              >
+                Browse
+              </button>
+            </span>
+          </div>
+        </div>
+
+        <!-- 
+			PROFILE VALIDATION
+		 -->
+        <div>
+          <div *ngIf="fileExtensionNotAllowed" class="alert alert-danger">
+            File extension not allowed. Only jpg, jpeg, and png extensions are
+            allowed.
+          </div>
+          <div *ngIf="fileSizeNotAllowed" class="alert alert-danger">
+            File Size not allowed.Max Sizeis 2MB.
+          </div>
+        </div>
+
+        <!-- 
+			sUBMIT AND CANCEL BUTTON
+		 -->
+
+        <button type="submit" class="btn btn-outline-primary mr-2">
+          {{ isEdit ? "EDIT" : "ADD" }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-outline-light"
+          (click)="closeModal()"
+        >
+          Cancel
+        </button>
+      </form>
+
+      <!-- fORMS eNDS		===================================== -->
+    </div>
+  </div>
+</ng-template>

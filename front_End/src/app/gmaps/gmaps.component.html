@@ -1,0 +1,172 @@
+<div class="page-header">
+    <h3 class="page-title">
+        Google maps
+    </h3>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="javascript:;">Maps</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Google maps</li>
+        </ol>
+    </nav>
+</div>
+<div class="row">
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+
+                <h4 class="card-title">Map Task</h4>
+                <p class="card-description">Basic Google Map Operations</p>
+                <ngb-tabset type="pills" class="pills-success">
+
+                    <!-- //task 1```````````````````````````````````````` -->
+                    <ngb-tab title="Location Search">
+                        <ng-template ngbTabContent>
+                            <div class="col-md-12 grid-margin">
+
+                                <div class="card">
+                                    <div class="card-body">
+
+
+                                        <div class="form-group">
+                                            <form (ngSubmit)="searchLoc()" [formGroup]="searchForm">
+                                                <div class="input-group">
+                                                    <input type="text" class="form-control autocomplete "
+                                                        placeholder="Search....." aria-label="search"
+                                                        formControlName="searchLoc" name="search" #searchInEl
+                                                        id="searchID">
+                                                    <div class="input-group-append">
+                                                        <button class="btn btn-sm btn-gradient-primary"
+                                                            type="submit">Search</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+
+
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </ngb-tab>
+
+                    <!-- task2```````````````````````````````````````````````````` -->
+                    <ngb-tab title="Estimated Time & Distance">
+                        <ng-template ngbTabContent>
+                            <div class="col-md-12 grid-margin">
+
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Calculate</h4>
+                                        <p class="card-description">
+                                            Enter From and To Location To calculate Estimated Time & Distance And Draw
+                                            The Path
+                                        </p>
+                                        <form [formGroup]="distanceForm">
+                                            <div class="form-group">
+                                                <label class="text-info"><strong>From :</strong></label>
+
+                                                <input type="text" class="form-control form-control-sm autocomplete"
+                                                    formControlName="fromLoc" placeholder="From...." aria-label="From"
+                                                    #fromInEl id="fromID">
+                                            </div>
+
+                                            <!-- <div *ngIf="originError" class="alert alert-danger" role="alert">
+                                                Please Enter Origin Location
+                                            </div> -->
+                                            <div class="form-group">
+                                                <label class="text-info"><strong>To :</strong></label>
+                                                <input type="text" class="form-control form-control-sm "
+                                                    formControlName="toLoc" placeholder="To...." aria-label="To" #toInEl
+                                                    id="toID">
+                                            </div>
+
+                                            <!-- <div *ngIf="destionationError" class="alert alert-danger" role="alert">
+                                                Please Enter Destination Location
+                                            </div> -->
+
+
+
+                                        </form>
+                                        <br>
+                                        <div class="row">
+                                            <div class="col-md-6" *ngIf="showResult">
+                                                <div class="fc-external-events">
+                                                    <div class='fc-event'>
+                                                        <p>Estimated Distance</p>
+                                                        <p class="small-text"></p>
+                                                        <p class="text-muted mb-0">{{estimatedDistance}}</p>
+                                                    </div>
+                                                    <div class='fc-event'>
+                                                        <p>Estimated Time</p>
+                                                        <p class="small-text"></p>
+                                                        <p class="text-muted mb-0">{{estimatedTime}}</p>
+                                                    </div>
+                                                </div>
+                                                <button type="button" (click)="resetForm()"
+                                                    class="btn btn-inverse-danger btn-fw">Reset</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </ngb-tab>
+                    <!-- `  ```````````````````````````task 3 -->
+
+                    <ngb-tab title="Zone">
+                        <ng-template ngbTabContent>
+                            <div class="col-md-12 grid-margin">
+
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title">Zone Check</h4>
+                                        <p class="card-description">
+                                            Enter one location In textbox to Check IN/OUT of zone
+                                        </p>
+
+                                        <div class="form-group">
+                                            <form (ngSubmit)="checkZone()" [formGroup]="zoneForm">
+                                                <div class="input-group">
+                                                    <input type="text" class="form-control autocomplete "
+                                                        placeholder="Check....." aria-label="check"
+                                                        formControlName="zoneCheck" name="search" #zoneInEl
+                                                        id="zoneID">
+                                                    <div class="input-group-append">
+                                                        <button class="btn btn-sm btn-gradient-primary"
+                                                            type="submit">Check</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                          
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </ngb-tab>
+
+
+                </ngb-tabset>
+            </div>
+        </div>
+    </div>
+
+    <!-- //google map -->
+
+    <div class="col-md-6 grid-margin">
+        <div class="card">
+            <div class="card-body">
+                <p class="card-title">Google Map</p>
+                <div #mapContainer id="map"></div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

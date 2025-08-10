@@ -1,0 +1,303 @@
+<div class="page-header">
+  <h3 class="page-title">Users Data</h3>
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="javascript:;">Users</a></li>
+      <!-- <li class="breadcrumb-item active" aria-current="page">Users</li> -->
+    </ol>
+  </nav>
+</div>
+<div class="card">
+  <div class="card-body">
+    <div class="header">
+      <h4 class="card-title">User table</h4>
+      <button
+        type="button"
+        (click)="openAddModal(addUserModel)"
+        class="btn btn-gradient-primary btn-social-icon-text btn-addUser btn-outline-primary"
+      >
+        <i class="mdi mdi-account-plus"></i>
+        Add User
+      </button>
+    </div>
+    <br />
+
+    <div class="row">
+      <div class="col-12">
+        <div class="table-responsive">
+          <table
+            id="users-listing"
+            datatable
+            [dtOptions]="dtOptions"
+            [dtTrigger]="dtTrigger"
+            class="table"
+          >
+            <thead>
+              <tr class="bg-primary text-white">
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Country</th>
+                <th>Profile</th>
+                <th>Edit</th>
+                <th>Delete</th>
+                <th>Manage Card</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- start page content -->
+<!--             
+			<div class="page-content-wrapper">
+				<div class="page-content">
+					<div class="page-bar">
+						<div class="page-title-breadcrumb">
+							<div class=" pull-left">
+								<div class="page-title">Table With Javascript Data</div>
+							</div>
+							<ol class="breadcrumb page-breadcrumb pull-right">
+								<li><i class="fa fa-home"></i>&nbsp;<a class="parent-item"
+										href="index.html">Home</a>&nbsp;<i class="fa fa-angle-right"></i>
+								</li>
+								<li><a class="parent-item" href="">Tables</a>&nbsp;<i class="fa fa-angle-right"></i>
+								</li>
+								<li class="active">Table With Data</li>
+							</ol>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-12">
+							<div class="card card-box">
+								<div class="card-head">
+									<header>Javascript sourced data</header>
+									<div class="tools">
+										<a class="fa fa-repeat btn-color box-refresh" href="javascript:;"></a>
+										<a class="t-collapse btn-color fa fa-chevron-down" href="javascript:;"></a>
+										<a class="t-close btn-color fa fa-times" href="javascript:;"></a>
+									</div>
+								</div>
+								<div class="card-body ">
+									<table id="dataTable" class="display full-width"></table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div> -->
+
+<!-- end page content -->
+
+<ng-template
+  #addUserModel
+  let-modal
+  class="modal fade"
+  id="exampleModal-2"
+  aria-labelledby="exampleModalLabel-2"
+>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="exampleModalLabel-2">
+        {{ isEdit ? 'Edit User Details' : 'Add User Details' }}
+      </h5>
+      <button type="button" class="close" (click)="closeModal()" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <!-- fORMS STARTS		===================================== -->
+      <form class="forms-sample" [formGroup]="addUserForm" (ngSubmit)="onSubmit()">
+        <!-- 
+		userName
+	 -->
+        <div class="form-group">
+          <label for="userName">Username</label>
+          <input
+            #userName
+            type="text"
+            class="form-control"
+            formControlName="userName"
+            placeholder="Username"
+            name="userName"
+            id="userName"
+            maxlength="25"
+            required
+            placeholder="Enter Your Name"
+            pattern="[A-Za-z]+"
+            oninput="this.value = this.value.replace(/[^A-Za-z]/g, '').slice(0, 20);"
+          />
+        </div>
+
+        <!-- 
+			userName validation
+	 -->
+
+        <div *ngIf="userNameControl.invalid && userNameControl.touched">
+          <div *ngIf="userNameControl.hasError('required')" class="alert alert-danger">
+            Username is required.
+          </div>
+          <div *ngIf="userNameControl.hasError('pattern')" class="alert alert-danger">
+            Invalid username. Only letters are allowed.
+          </div>
+        </div>
+
+        <!-- 
+		email
+	 -->
+        <div class="form-group">
+          <label for="userEmail">Email address</label>
+          <input
+            #userEmailInput
+            type="email"
+            class="form-control"
+            formControlName="userEmail"
+            name="userEmail"
+            id="userEmail"
+            placeholder="Enter Your Email"
+          />
+        </div>
+
+        <!-- 
+			Email validation
+	 -->
+        <div *ngIf="userEmailControl.invalid && userEmailControl.touched">
+          <div *ngIf="userEmailControl.hasError('required')" class="alert alert-danger">
+            Email is Required
+          </div>
+          <div *ngIf="userEmailControl.hasError('email')" class="alert alert-danger">
+            Invalid email format.
+          </div>
+          <div *ngIf="addUserForm.get('userEmail').errors?.userEmail" class="alert alert-danger">
+            {{ addUserForm.get('userEmail').errors.userEmail }}
+          </div>
+        </div>
+
+        <!-- 
+			country select
+		 -->
+
+        <div class="form-group">
+          <label for="userCountry">Country</label>
+          <select class="form-control" formControlName="userCountry">
+            <option *ngFor="let country of countryNames" [value]="country">
+              {{ country | uppercase }}
+            </option>
+          </select>
+        </div>
+
+        <!-- 
+			phone Select Calling code
+		 -->
+        <div class="form-group">
+          <label for="userPhone">Phone</label>
+          <div class="input-group">
+            <select
+              class="input-group-prepend form-control col-md-2"
+              formControlName="userCountryCallingCode"
+            >
+              <option *ngFor="let country of countryArr" [value]="country.countryCallingCode">
+                +{{ country.countryCallingCode }}
+              </option>
+            </select>
+
+            <!-- 
+				phone Number
+			 -->
+            <input
+              #userPhoneInput
+              type="tel"
+              placeholder="Enter Your Phone Number"
+              name="userPhone"
+              id="userPhone"
+              class="form-control col-md-10"
+              formControlName="userPhone"
+              pattern="[0-9]*"
+              maxlength="10"
+              aria-label="Text input with dropdown button"
+              onkeydown="return event.key !== 'e' && event.key !== 'E' && event.key !== '+' && event.key !== '-' && event.key !== '.'"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);"
+            />
+          </div>
+        </div>
+
+        <!-- 
+			phone number validation
+		 -->
+        <div *ngIf="userPhoneControl.invalid && userPhoneControl.touched">
+          <div *ngIf="userPhoneControl.hasError('required')" class="alert alert-danger">
+            Phone number is required.
+          </div>
+          <div *ngIf="userPhoneControl.hasError('pattern')" class="alert alert-danger">
+            Invalid phone number,Please, Enter 10 Digit Number
+          </div>
+          <div *ngIf="userPhoneControl.hasError('maxlength')" class="alert alert-danger">
+            Phone number should not exceed 10 digits.
+          </div>
+        </div>
+
+        <!-- 
+			PROFILE
+		 -->
+        <div class="form-group">
+          <label>Profile</label>
+          <div class="input-group col-xs-12 custom-file-upload">
+            <input
+              style="display: none"
+              type="file"
+              formControlName="userProfile"
+              (change)="onFileSelected($event)"
+              id="userProfile"
+              name="userProfile"
+              accept="image/png, image/jpg, image/jpeg"
+              #hiddenfileinput
+            />
+            <input
+              type="text"
+              name="name"
+              [value]="selectedFileName"
+              class="form-control file-upload-info"
+              disabled
+              placeholder="Upload Image"
+            />
+            <span class="input-group-append">
+              <button
+                type="button"
+                class="file-upload-browse btn btn-gradient-primary"
+                (click)="hiddenfileinput.click()"
+              >
+                Browse
+              </button>
+            </span>
+          </div>
+        </div>
+
+        <!-- 
+			PROFILE VALIDATION
+		 -->
+        <div>
+          <div *ngIf="fileExtensionNotAllowed" class="alert alert-danger">
+            File extension not allowed. Only jpg, jpeg, and png extensions are allowed.
+          </div>
+          <div *ngIf="fileSizeNotAllowed" class="alert alert-danger">
+            File Size not allowed.Max Sizeis 2MB.
+          </div>
+        </div>
+
+        <!-- 
+			sUBMIT AND CANCEL BUTTON
+		 -->
+        <button type="submit" class="btn btn-gradient-primary mr-2">
+          {{ isEdit ? 'EDIT' : 'ADD' }}
+        </button>
+        <button type="button" class="btn btn-light" (click)="closeModal()">Cancel</button>
+      </form>
+
+      <!-- fORMS eNDS		===================================== -->
+    </div>
+  </div>
+</ng-template>
