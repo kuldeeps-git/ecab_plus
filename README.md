@@ -1,4 +1,4 @@
-# ECab+ 🚗
+# ECab+ 
 
 A **taxi/ride-hailing management system** built with **Node.js** and **Angular**. Complete admin dashboard for managing users, drivers, pricing, and rides.
 
